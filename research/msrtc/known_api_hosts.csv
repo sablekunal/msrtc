@@ -1,0 +1,6 @@
+host,ownership,platform_type,official_status,auth_mechanism,notes
+https://msrtc.maharashtra.gov.in,MSRTC (Government of Maharashtra),website,official,none_public,Corporate portal; notices; links to official passenger services
+https://npublic.msrtcors.com,MSRTC / Ebix Inc.,website,official,session_and_form,Official online bus ticket reservation and cancellation portal
+https://mobileapi.msrtcvtspis.com,MSRTC / Rosmerta Autotech Ltd.,api,official_vts_pis,X-API-Key,Backend for MSRTC Aapli ST (com.app.commuter); returns 403 without key
+https://www.msrtcbooking.com,Third-party operator,website,unofficial_third_party,unknown,DNS fails (Errno 11001); not operated by MSRTC
+https://msrtc.indiagis.org,MSRTC / IndiaGIS,web_gis,official,none_observed,Legacy JSP/Struts GIS portal with Admn.pop and /map/index.jsp

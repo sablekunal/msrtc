@@ -1,0 +1,17 @@
+# Dependencies & Build Artifacts
+node_modules/
+dist/
+build/
+*.exe
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Generated local SQLite database (rebuild via: python scripts/import_gtfs.py --sqlite)
+MahaTransit/data/processed/mahatransit.db*
+
+# Raw browser HAR captures (may contain session cookies)
+rough/*.har
+
+# Environment files
+.env

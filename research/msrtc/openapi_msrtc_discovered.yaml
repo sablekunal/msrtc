@@ -1,0 +1,166 @@
+openapi: 3.1.0
+info:
+  title: MSRTC Discovered Digital Ecosystem API Collection
+  version: 1.0.0
+  description: >
+    Evidence-based OpenAPI specification of discovered MSRTC endpoints across
+    mobileapi.msrtcvtspis.com (auth-gated), npublic.msrtcors.com (public JSF/PrimeFaces),
+    msrtc.indiagis.org (public JSP/Struts), and msrtc.maharashtra.gov.in.
+    Only verified parameters and observed behaviors are documented.
+servers:
+  - url: https://mobileapi.msrtcvtspis.com
+    description: Official VTS-PIS Mobile API (Rosmerta Autotech; requires X-API-Key)
+  - url: https://npublic.msrtcors.com
+    description: Official Online Reservation Portal (Ebix; JSF + PrimeFaces 12)
+  - url: https://msrtc.indiagis.org
+    description: Official MSRTC IndiaGIS Portal (JSP / Struts)
+
+paths:
+  /stop/getMatchingStops/{query}:
+    get:
+      summary: Stop autocomplete search (substring, capped at 20)
+      parameters:
+        - name: query
+          in: path
+          required: true
+          schema:
+            type: string
+            minLength: 3
+        - name: X-API-Key
+          in: header
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Matching stops (requires valid X-API-Key)
+        "403":
+          description: Access forbidden (observed without X-API-Key)
+
+  /stop/getNearbyStops:
+    post:
+      summary: Nearby stops within radius
+      parameters:
+        - name: X-API-Key
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [requestId, location, searchDistance]
+              properties:
+                requestId: { type: string }
+                location:
+                  type: object
+                  properties:
+                    latitude: { type: number }
+                    longitude: { type: number }
+                searchDistance: { type: integer, description: "Meters (<=5000 recommended)" }
+      responses:
+        "403":
+          description: Access forbidden without X-API-Key
+
+  /app/travel/getCurrentTripStatusAtStop.json:
+    post:
+      summary: Upcoming trips at a stop (~24h forward window)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [stopId]
+              properties:
+                stopId: { type: integer }
+      responses:
+        "403":
+          description: Access forbidden without X-API-Key
+
+  /stop/getStopByRoute:
+    post:
+      summary: Ordered stop sequence for a route
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [routeCode]
+              properties:
+                routeCode: { type: string }
+      responses:
+        "403":
+          description: Access forbidden without X-API-Key
+
+  /trip/suggestTripsBetweenStopsV2:
+    post:
+      summary: Suggest trips between two stops (~24h forward window)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [startStopId, endStopId]
+              properties:
+                startStopId: { type: integer }
+                endStopId: { type: integer }
+      responses:
+        "403":
+          description: Access forbidden without X-API-Key
+
+  /path/getPathByRoute:
+    post:
+      summary: Road-following route geometry points
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [routeCode]
+              properties:
+                routeCode: { type: string }
+      responses:
+        "403":
+          description: Access forbidden without X-API-Key
+
+  /msrtc/Admn.pop:
+    get:
+      summary: IndiaGIS administrative hierarchy populator (Verified 200 OK)
+      parameters:
+        - name: lvl
+          in: query
+          required: true
+          schema:
+            type: string
+            enum: [dv, bdP, cw, ro, co]
+      responses:
+        "200":
+          description: JSON array of [code, name] pairs
+
+  /reservation-home:
+    post:
+      summary: PrimeFaces 12 stop autocomplete (partial/ajax) or trip search submit (Verified 200 OK)
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                search: { type: string, example: "search" }
+                "search:fromStopPojo_input": { type: string }
+                "search:fromStopPojo_hinput": { type: string }
+                "search:toStopPojo_input": { type: string }
+                "search:toStopPojo_hinput": { type: string }
+                "search:popup2_input": { type: string, example: "04/12/2026" }
+                javax.faces.ViewState: { type: string }
+      responses:
+        "200":
+          description: XML partial-response (autocomplete) or HTML redirect to /view/secure/reservation.xhtml

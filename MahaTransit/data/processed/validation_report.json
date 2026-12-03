@@ -1,0 +1,30 @@
+{
+  "stops_total": 43329,
+  "stops_missing_marathi": 996,
+  "routes_total": 19766,
+  "routes_with_shapes": 19213,
+  "stops_in_routes_missing_from_geojson": 2839,
+  "trips_total": 45913,
+  "weekday_counts": {
+    "monday": 38837,
+    "tuesday": 35057,
+    "thursday": 24977,
+    "wednesday": 23316,
+    "friday": 13,
+    "sunday": 17492
+  },
+  "segments_total": 345486,
+  "segments_null": 77718,
+  "segments_null_pct": 22.5,
+  "gtfs_files": {
+    "agency.txt": 148,
+    "calendar.txt": 1715,
+    "feed_info.txt": 165,
+    "routes.txt": 799607,
+    "shapes.txt": 128515873,
+    "stop_times.txt": 26952178,
+    "stops.txt": 1584419,
+    "translations.txt": 3654346,
+    "trips.txt": 1764859
+  }
+}

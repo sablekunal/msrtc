@@ -1,0 +1,13 @@
+domain,availability,source,record_count,completeness_notes
+Divisions,public_web_static,msrtc.maharashtra.gov.in,~30,Not included in msrtc-gtfs
+Depots,public_web_static,msrtc.maharashtra.gov.in,250+,Not linked to stop_id in msrtc-gtfs
+Bus_Stands,api_and_static,msrtc-stops.geojson,600+,Tagged as location_type=TERMINAL; lacks depot FK
+Bus_Stops,api_and_static,msrtc-stops.geojson,43329,0 missing coords; 996 missing Marathi names; 4480 duplicate English names
+Routes,api_and_static,msrtc-routes.json,19766,Min 2 / Median 14 / Max 166 stops; 2839 route stops missing from geojson
+Trips,authenticated_api_24h_window,msrtc-trips.json,45913,Across 20238 routes; Friday (13) and Saturday (0) severely under-crawled
+Trip_Segment_Times,partially_derived,msrtc-trip-times.json,345486,77718 segments (22.50%) are null/unobserved
+Route_Shapes,api_and_static,msrtc-shapes.json,19213,553 of 19766 routes missing shapes
+Fares,public_booking_portal,npublic.msrtcors.com/view/secure/reservation.xhtml,per_trip,Verified live without login (e.g. Rs 615.0 AC-SHIVNERI); not in msrtc-gtfs
+Service_Categories,public_booking_portal,npublic.msrtcors.com/view/secure/reservation.xhtml,per_trip,Verified live without login (AC-SHIVNERI etc.); not in msrtc-gtfs
+Live_GPS_Positions,restricted_vts_pis,mobileapi.msrtcvtspis.com,0,HTTP 403 without official X-API-Key; no public GTFS-RT feed
+Service_Alerts,not_found_in_gtfs,msrtc.maharashtra.gov.in,0,No structured GTFS-RT Alert feed publicly available

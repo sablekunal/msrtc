@@ -1,0 +1,14 @@
+tested_at,host,method,path,auth_sent,http_status,response_snippet,outcome
+2026-12-03,https://mobileapi.msrtcvtspis.com,GET,/stop/getMatchingStops/pun,none,403,"{""status"":403,""error"":""Forbidden"",""message"":""Access forbidden.""}",restricted_requires_api_key
+2026-12-03,https://mobileapi.msrtcvtspis.com,POST,/stop/getNearbyStops,none,403,"{""status"":403,""error"":""Forbidden"",""message"":""Access forbidden.""}",restricted_requires_api_key
+2026-12-03,https://mobileapi.msrtcvtspis.com,POST,/app/travel/getCurrentTripStatusAtStop.json,none,403,"{""status"":403,""error"":""Forbidden"",""message"":""Access forbidden.""}",restricted_requires_api_key
+2026-12-03,https://mobileapi.msrtcvtspis.com,POST,/stop/getStopByRoute,none,403,"{""status"":403,""error"":""Forbidden"",""message"":""Access forbidden.""}",restricted_requires_api_key
+2026-12-03,https://mobileapi.msrtcvtspis.com,POST,/trip/suggestTripsBetweenStopsV2,none,403,"{""status"":403,""error"":""Forbidden"",""message"":""Access forbidden.""}",restricted_requires_api_key
+2026-12-03,https://mobileapi.msrtcvtspis.com,POST,/path/getPathByRoute,none,403,"{""status"":403,""error"":""Forbidden"",""message"":""Access forbidden.""}",restricted_requires_api_key
+2026-12-03,https://npublic.msrtcors.com,POST,/reservation-home (fromStopPojo_query=pun),jsessionid+ViewState,200,"50 items (e.g. 200002 PUNE, 8888 PNESTN-PUNE RLY. STN.-HAVELI-PUNE)",verified_working
+2026-12-03,https://npublic.msrtcors.com,POST,/reservation-home (fromStopPojo_query=पुणे),jsessionid+ViewState,200,"9 items (e.g. 8934 SWR-SWARGATE, PUNE-HAVELI-PUNE)",verified_working
+2026-12-03,https://npublic.msrtcors.com,POST,/reservation-home (fromStopPojo_query=zzzzzz),jsessionid+ViewState,200,"0 items",verified_working
+2026-12-03,https://npublic.msrtcors.com,POST,/reservation-home -> /view/secure/reservation.xhtml (PUNE 200002 -> MUMBAI 200001 on 04/12/2026),jsessionid+ViewState,200,"389 trip rows; e.g. M7057/0 | AC-SHIVNERI | Rs 615.0 | 05:00 - 07:45",verified_working
+2026-12-03,https://msrtc.maharashtra.gov.in,GET,/GeneralPages/Bus-Stands-Depots.aspx,none,200,"343036 bytes, 857 <tr> rows",verified_working
+2026-12-03,https://msrtc.maharashtra.gov.in,GET,/GeneralPages/Divisional_Offices.aspx,none,200,"72775 bytes, 32 <tr> rows",verified_working
+2026-12-03,https://www.msrtcbooking.com,GET,/,none,DNS_ERR,"Errno 11001 getaddrinfo failed",unreachable_unofficial
