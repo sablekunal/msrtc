@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
+from app.api.routes_live import router as live_router
 from app.api.routes_transit import router as transit_router
 from app.services import db_service
 
@@ -17,6 +18,7 @@ app.add_middleware(
 )
 
 app.include_router(transit_router)
+app.include_router(live_router)
 
 
 @app.get("/api/health")

@@ -37,6 +37,7 @@
 - [x] Review `research/msrtc/` deliverables and initialize separate `MahaTransit/` project repository
 - [x] **Milestone 1:** Provisioned PostgreSQL + PostGIS schema (`MahaTransit/backend/app/database/schema.sql`), `docker-compose.yml`, `scripts/validate_data.py`, and `scripts/import_gtfs.py --sqlite` (`43,329` stops, `18,788` routes, `43,904` trips, `771,101` stop_times, `31` divisions, `773` depots/stands)
 - [x] **Milestone 2:** Implemented & compiled C++ transit routing engine (`MahaTransit/algorithm-engine/`) with **RAPTOR**, **CSA**, and **Time-Dependent Dijkstra** (`mahatransit_engine.exe`)
-- [x] **Milestone 3:** Implemented FastAPI backend (`MahaTransit/backend/`) with bilingual EN/MR stop search, divisions/depots, route details, C++ subprocess IPC, and `pytest` suite (`4 passed`)
+- [x] **Milestone 3:** Implemented FastAPI backend (`MahaTransit/backend/`) with bilingual EN/MR stop search, divisions/depots, route details, C++ subprocess IPC, and `pytest` suite (`5 passed`)
 - [x] **Milestone 4:** Built React + TypeScript + Tailwind + MapLibre GL passenger journey planner (`MahaTransit/frontend/`)
-- [ ] **Milestone 5:** Request & integrate authorized MSRTC VTS-PIS live GPS feed (pending official MSRTC/Rosmerta API key)
+- [x] **Milestone 5 (Crowdsourced Live GPS & Historical ETA Fallback):** Implemented opt-in rider GPS telemetry (`POST /api/live/ping`, `GET /api/live/trip/{trip_id}`, `GET /api/live/active`, `120s` TTL), historical segment ETA predictor (`GET /api/trips/{trip_id}/eta`), and MapLibre live bus markers + `"Share Ride GPS"` UI
+  - [ ] *Optional Future Upgrade:* Connect official MSRTC/Rosmerta VTS-PIS feed if an official API key/partnership is obtained later

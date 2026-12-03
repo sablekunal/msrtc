@@ -175,6 +175,10 @@ The full stack (PostGIS 16 + FastAPI + C++17 engine + built React SPA) will be a
 | `GET` | `/api/divisions` | Official 31 MSRTC divisions |
 | `GET` | `/api/depots?q=Pune` | Official MSRTC bus stands & depots with STD/phone |
 | `POST` | `/api/journey/plan` | Multi-transfer journey planning (`raptor`, `csa`, or `td_dijkstra`) |
+| `POST` | `/api/live/ping` | Submit opt-in crowdsourced rider GPS ping (`120s` TTL, `crowdsourced_live`) |
+| `GET` | `/api/live/trip/{trip_id}` | Latest fresh crowdsourced GPS position for a trip |
+| `GET` | `/api/live/active` | List all active crowdsourced trips for live map display |
+| `GET` | `/api/trips/{trip_id}/eta` | Stop-by-stop schedule + historical sample & live-nearest stop ETA |
 
 Example `POST /api/journey/plan` payload:
 ```json

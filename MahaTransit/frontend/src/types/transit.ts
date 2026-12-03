@@ -49,3 +49,14 @@ export interface JourneyPlanResponse {
   legs: JourneyLeg[]
   provenance_note: string
 }
+
+export interface LiveTripPosition {
+  trip_id: string
+  lat: number
+  lon: number
+  bearing?: number | null
+  speed_kmh?: number | null
+  age_seconds: number
+  source: 'crowdsourced_live'
+}
+

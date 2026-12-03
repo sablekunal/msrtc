@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { transitApi } from './services/api'
 import { TransitMap } from './components/TransitMap'
-import type { JourneyPlanResponse, RouteDetail, Stop } from './types/transit'
+import type { JourneyPlanResponse, LiveTripPosition, RouteDetail, Stop } from './types/transit'
 
 export default function App() {
   const [originQuery, setOriginQuery] = useState('')
@@ -15,8 +15,48 @@ export default function App() {
   const [algorithm, setAlgorithm] = useState<'raptor' | 'csa' | 'td_dijkstra'>('raptor')
   const [plan, setPlan] = useState<JourneyPlanResponse | null>(null)
   const [routes, setRoutes] = useState<RouteDetail[]>([])
+  const [liveTrips, setLiveTrips] = useState<LiveTripPosition[]>([])
+  const [sharingTripId, setSharingTripId] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    const fetchLive = () => {
+      transitApi.getActiveLiveTrips().then(setLiveTrips).catch(() => {})
+    }
+    fetchLive()
+    const id = setInterval(fetchLive, 15000)
+    return () => clearInterval(id)
+  }, [])
+
+  const handleShareRideGps = (tripId: string) => {
+    if (!navigator.geolocation) {
+      setError('Geolocation is not supported by your browser.')
+      return
+    }
+    setSharingTripId(tripId)
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        try {
+          await transitApi.sendLivePing({
+            trip_id: tripId,
+            lat: pos.coords.latitude,
+            lon: pos.coords.longitude,
+            speed_kmh: pos.coords.speed ? Math.round(pos.coords.speed * 3.6) : undefined,
+          })
+          const active = await transitApi.getActiveLiveTrips()
+          setLiveTrips(active)
+        } catch (e) {
+          setError((e as Error).message)
+        }
+      },
+      (err) => {
+        setError(`GPS permission error: ${err.message}`)
+        setSharingTripId(null)
+      },
+      { enableHighAccuracy: true },
+    )
+  }
 
   const handleSearchStop = async (q: string, target: 'origin' | 'dest') => {
     if (target === 'origin') setOriginQuery(q)
@@ -178,7 +218,17 @@ export default function App() {
                           <span>{leg.dep_time} → {leg.arr_time}</span>
                         </div>
                         <div className="text-slate-300">{leg.from_stop_name || leg.from_stop_id} → {leg.to_stop_name || leg.to_stop_id}</div>
-                        <div className="text-[11px] text-slate-500">Trip {leg.trip_id} · Source: {leg.source}</div>
+                        <div className="flex items-center justify-between pt-1">
+                          <span className="text-[11px] text-slate-500">Trip {leg.trip_id} · {leg.source}</span>
+                          {leg.trip_id && (
+                            <button
+                              onClick={() => handleShareRideGps(leg.trip_id)}
+                              className="px-2 py-0.5 rounded bg-sky-900/60 hover:bg-sky-800 text-sky-300 border border-sky-700/60 text-[11px]"
+                            >
+                              {sharingTripId === leg.trip_id ? 'Live GPS Shared' : 'Share Ride GPS'}
+                            </button>
+                          )}
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -192,7 +242,7 @@ export default function App() {
         </section>
 
         <section className="lg:col-span-8 min-h-[540px]">
-          <TransitMap origin={origin} destination={destination} routes={routes} />
+          <TransitMap origin={origin} destination={destination} routes={routes} liveTrips={liveTrips} />
         </section>
       </main>
     </div>

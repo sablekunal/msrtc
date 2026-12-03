@@ -1,15 +1,16 @@
 import { useEffect, useRef } from 'react'
 import maplibregl from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
-import type { RouteDetail, Stop } from '../types/transit'
+import type { LiveTripPosition, RouteDetail, Stop } from '../types/transit'
 
 interface Props {
   origin: Stop | null
   destination: Stop | null
   routes: RouteDetail[]
+  liveTrips?: LiveTripPosition[]
 }
 
-export function TransitMap({ origin, destination, routes }: Props) {
+export function TransitMap({ origin, destination, routes, liveTrips = [] }: Props) {
   const containerRef = useRef<HTMLDivElement | null>(null)
   const mapRef = useRef<maplibregl.Map | null>(null)
 
@@ -94,6 +95,30 @@ export function TransitMap({ origin, destination, routes }: Props) {
         })
       }
 
+      const liveFeatures = liveTrips.map((t) => ({
+        type: 'Feature' as const,
+        properties: { trip_id: t.trip_id, age: t.age_seconds },
+        geometry: { type: 'Point' as const, coordinates: [t.lon, t.lat] },
+      }))
+      const liveSrc = map.getSource('live-buses') as maplibregl.GeoJSONSource | undefined
+      const liveData = { type: 'FeatureCollection' as const, features: liveFeatures }
+      if (liveSrc) {
+        liveSrc.setData(liveData)
+      } else {
+        map.addSource('live-buses', { type: 'geojson', data: liveData })
+        map.addLayer({
+          id: 'live-buses-circle',
+          type: 'circle',
+          source: 'live-buses',
+          paint: {
+            'circle-radius': 9,
+            'circle-color': '#38bdf8',
+            'circle-stroke-width': 3,
+            'circle-stroke-color': '#0284c7',
+          },
+        })
+      }
+
       if (pointFeatures.length > 0) {
         const bounds = new maplibregl.LngLatBounds()
         pointFeatures.forEach((f) => bounds.extend(f.geometry.coordinates as [number, number]))
@@ -107,7 +132,7 @@ export function TransitMap({ origin, destination, routes }: Props) {
     } else {
       map.once('load', updateLayers)
     }
-  }, [origin, destination, routes])
+  }, [origin, destination, routes, liveTrips])
 
   return <div ref={containerRef} className="h-full w-full rounded-xl overflow-hidden border border-slate-800" />
 }

@@ -52,3 +52,30 @@ def test_journey_plan_raptor_and_csa():
         body = res.json()
         assert body["found"] is True
         assert len(body["legs"]) >= 1
+
+
+def test_crowdsourced_live_ping_and_eta():
+    r_stops = client.get("/api/stops/search", params={"q": "SWARGATE"})
+    swargate = r_stops.json()[0]
+    deps = client.get(f"/api/stops/{swargate['stop_id']}/departures").json()
+    trip_id = deps[0]["trip_id"]
+
+    ping = client.post("/api/live/ping", json={
+        "trip_id": trip_id,
+        "lat": swargate["lat"],
+        "lon": swargate["lon"],
+        "speed_kmh": 42.5,
+    })
+    assert ping.status_code == 200
+    assert ping.json()["source"] == "crowdsourced_live"
+
+    live = client.get(f"/api/live/trip/{trip_id}")
+    assert live.status_code == 200
+    assert live.json()["active"] is True
+    assert live.json()["position"]["source"] == "crowdsourced_live"
+
+    eta = client.get(f"/api/trips/{trip_id}/eta")
+    assert eta.status_code == 200
+    assert eta.json()["live_position"] is not None
+    assert any(s["is_live_nearest"] for s in eta.json()["stops"])
+

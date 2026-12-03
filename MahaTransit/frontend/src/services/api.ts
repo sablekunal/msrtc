@@ -1,4 +1,4 @@
-import type { JourneyPlanResponse, RouteDetail, Stop } from '../types/transit'
+import type { JourneyPlanResponse, LiveTripPosition, RouteDetail, Stop } from '../types/transit'
 
 const API_BASE = import.meta.env.VITE_API_URL || ''
 
@@ -29,4 +29,11 @@ export const transitApi = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
     }),
+  sendLivePing: (body: { trip_id: string; lat: number; lon: number; speed_kmh?: number }) =>
+    requestJson<{ accepted: boolean; trip_id: string; source: string }>('/api/live/ping', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    }),
+  getActiveLiveTrips: () => requestJson<LiveTripPosition[]>('/api/live/active'),
 }
