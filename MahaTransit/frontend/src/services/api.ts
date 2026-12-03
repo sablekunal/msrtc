@@ -1,4 +1,12 @@
-import type { JourneyPlanResponse, LiveTripPosition, RouteDetail, Stop } from '../types/transit'
+import type {
+  Departure,
+  Depot,
+  JourneyPlanResponse,
+  LiveTripPosition,
+  RouteDetail,
+  Stop,
+  TripEtaResponse,
+} from '../types/transit'
 
 const API_BASE = import.meta.env.VITE_API_URL || ''
 
@@ -14,8 +22,16 @@ async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
 export const transitApi = {
   searchStops: (q: string) =>
     requestJson<Stop[]>(`/api/stops/search?q=${encodeURIComponent(q)}&limit=15`),
+  getNearbyStops: (lat: number, lon: number, radiusKm = 5) =>
+    requestJson<Stop[]>(`/api/stops/nearby?lat=${lat}&lon=${lon}&radius_km=${radiusKm}`),
+  getStopDepartures: (stopId: string) =>
+    requestJson<Departure[]>(`/api/stops/${encodeURIComponent(stopId)}/departures?limit=30`),
   getRoute: (routeId: string) =>
     requestJson<RouteDetail>(`/api/routes/${encodeURIComponent(routeId)}`),
+  getTripEta: (tripId: string) =>
+    requestJson<TripEtaResponse>(`/api/trips/${encodeURIComponent(tripId)}/eta`),
+  getDepots: (q = '') =>
+    requestJson<Depot[]>(`/api/depots?q=${encodeURIComponent(q)}`),
   planJourney: (body: {
     origin_stop_id: string
     destination_stop_id: string

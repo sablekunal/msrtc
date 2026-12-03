@@ -9,6 +9,17 @@ export interface Stop {
   is_junction: boolean
   lat: number
   lon: number
+  distance_km?: number
+}
+
+export interface Departure {
+  trip_id: string
+  route_id: string
+  route_long_name?: string | null
+  departure_time: string
+  arrival_time: string
+  stop_sequence: number
+  source: 'scheduled' | 'estimated' | 'live_gps'
 }
 
 export interface RouteDetail {
@@ -60,3 +71,27 @@ export interface LiveTripPosition {
   source: 'crowdsourced_live'
 }
 
+export interface TripEtaStop {
+  stop_sequence: number
+  stop_id: string
+  stop_name: string
+  scheduled_arrival: string
+  scheduled_departure: string
+  historical_sample_size: number
+  is_live_nearest: boolean
+  source: 'scheduled' | 'crowdsourced_live'
+}
+
+export interface TripEtaResponse {
+  trip_id: string
+  route_id: string
+  live_position: LiveTripPosition | null
+  stops: TripEtaStop[]
+}
+
+export interface Depot {
+  depot_id: number
+  stand_name: string
+  std_code?: string | null
+  phone?: string | null
+}
